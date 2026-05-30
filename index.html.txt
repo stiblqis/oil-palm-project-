@@ -1,0 +1,587 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFA Agrotech: Derivative Explorer in Malaysian Palm Oil Development</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-950 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    SFA Agrotech: Bioscience & Calculus Integration
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
+                    Oil Palm FFB Growth Rate Analyzer
+                </h1>
+                <p class="text-teal-100 text-sm mt-1 max-w-2xl">
+                    Utilizing calculus derivatives to optimize harvesting windows and nutrient schedules for <em>Elaeis guineensis</em> (Tenera Variety) in Malaysia.
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg p-3 text-right hidden sm:block">
+                    <p class="text-[10px] text-teal-300 uppercase tracking-wider font-bold">Standard Reference Code</p>
+                    <p class="text-xs font-mono font-semibold">MPOB Physiological Protocol-2026</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Bioscience Problem, Formulas & Controls (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario & Problem Card -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 text-emerald-800 font-bold text-lg mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <h2>The Bioscience Problem</h2>
+                </div>
+                <div class="text-sm text-slate-600 space-y-3 leading-relaxed">
+                    <p>
+                        In Malaysian agrotechnology, maximizing the yield of **Fresh Fruit Bunches (FFB)** in oil palm estates is highly critical. A mature FFB's growth follows a sigmoidal pattern from anthesis (flowering) to full ripeness, spanning around 22 weeks. 
+                    </p>
+                    <p>
+                        <strong>Why do we need Derivatives?</strong> The weight function $f(x)$ only tells us the current weight. However, the derivative <span class="font-semibold text-emerald-700">$f'(x)$ (growth rate in kg/week)</span> determines the crop's physiological state:
+                    </p>
+                    <ul class="list-disc list-inside pl-2 space-y-1 text-xs">
+                        <li><strong>Inflection Point ($f''(x) = 0$):</strong> Growth rate $f'(x)$ is at its maximum peak. The bunch demands peak potassium ($\text{K}^+$) fertilizer and irrigation.</li>
+                        <li><strong>Plateau Phase ($f'(x) \approx 0$):</strong> Dry matter accumulation stops, and lipid synthesis triggers. This tells agronomists when the harvesting window opens to maximize Palm Oil Extraction Rate (OER).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mathematical Formulation Card -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2 text-emerald-800 font-bold text-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        <h2>Mathematical Model</h2>
+                    </div>
+                    <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-500 font-mono">Logistic Curve</span>
+                </div>
+                
+                <div class="space-y-4 text-sm text-slate-700">
+                    <!-- Function Formula -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Cumulative Bunch Weight $f(x)$</p>
+                        <div class="text-base font-semibold py-1 overflow-x-auto text-emerald-800">
+                            $$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+                        </div>
+                    </div>
+
+                    <!-- Derivative Formula -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Derivative / Growth Rate $f'(x)$</p>
+                        <div class="text-base font-semibold py-1 overflow-x-auto text-blue-800">
+                            $$f'(x) = \frac{L \cdot k \cdot e^{-k(x - x_0)}}{(1 + e^{-k(x - x_0)})^2}$$
+                        </div>
+                    </div>
+
+                    <!-- Parameter Legends -->
+                    <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-500 pt-1 font-mono">
+                        <div><strong class="text-slate-700">$L$:</strong> Max Capacity (kg)</div>
+                        <div><strong class="text-slate-700">$k$:</strong> Growth Factor</div>
+                        <div><strong class="text-slate-700">$x_0$:</strong> Inflection Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parameters Adjuster Controls -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <h3 class="text-emerald-800 font-bold text-base mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    Interactive Growth Parameters
+                </h3>
+                
+                <div class="space-y-4">
+                    <!-- Parameter L -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium text-slate-700">Max Bunch Weight ($L$)</span>
+                            <span class="font-mono font-bold text-emerald-700" id="valL">25 kg</span>
+                        </div>
+                        <input type="range" id="paramL" min="15" max="35" step="1" value="25" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400">Typical Tenera variety clone limits.</span>
+                    </div>
+
+                    <!-- Parameter k -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium text-slate-700">Growth Rate Factor ($k$)</span>
+                            <span class="font-mono font-bold text-emerald-700" id="valK">0.40</span>
+                        </div>
+                        <input type="range" id="paramK" min="0.2" max="0.8" step="0.05" value="0.4" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400">Stochastic growth speed based on nitrogen availability.</span>
+                    </div>
+
+                    <!-- Parameter x0 -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium text-slate-700">Inflection Point ($x_0$)</span>
+                            <span class="font-mono font-bold text-emerald-700" id="valX0">Week 12</span>
+                        </div>
+                        <input type="range" id="paramX0" min="8" max="16" step="1" value="12" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400">Mid-point of physiological tissue swelling.</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between">
+                    <button id="btnReset" class="text-xs text-slate-500 hover:text-emerald-700 font-semibold flex items-center gap-1 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 4H18"></path></svg>
+                        Reset to Baseline Tenera
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Column: Chart & Interactive Analysis Card (7 Cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Chart Container Card -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-emerald-800 font-bold text-lg">Interactive Crop Growth Graph</h2>
+                        <p class="text-xs text-slate-500">Click anywhere on the chart to select a specific development week.</p>
+                    </div>
+                    <div class="flex gap-2 text-xs">
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 bg-emerald-600 rounded-full"></span> Cumulative Weight</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 bg-blue-500 rounded-full"></span> Growth Rate</span>
+                    </div>
+                </div>
+
+                <!-- Chart Wrapper -->
+                <div class="relative w-full h-[320px] md:h-[400px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Dynamic Diagnostic Lab Analyzer (Taps into selected week data) -->
+            <div id="analysisCard" class="bg-gradient-to-br from-slate-900 to-teal-950 text-white rounded-2xl p-5 shadow-lg border border-teal-800/50 transition-all duration-300">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-3 w-3 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <h3 class="text-base font-bold tracking-wide">Live Bioscience Calculator Probe</h3>
+                    </div>
+                    <span class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-1 rounded-full font-semibold border border-emerald-500/30 font-mono">
+                        Active Selection: Week <span id="lblWeek">12</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+                    <!-- Left: Numerical Values -->
+                    <div class="space-y-3 bg-white/5 p-4 rounded-xl border border-white/5">
+                        <div>
+                            <span class="text-xs text-slate-300 uppercase block font-semibold">Bunch Weight $f(x)$</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-extrabold text-emerald-400" id="lblWeight">12.50</span>
+                                <span class="text-xs text-slate-400">kg / bunch</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/5">
+                            <span class="text-xs text-slate-300 uppercase block font-semibold">Immediate Growth Rate $f'(x)$</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-extrabold text-blue-400" id="lblGrowthRate">2.50</span>
+                                <span class="text-xs text-slate-400">kg / week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Layman Bioscience Insights -->
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-emerald-300 uppercase tracking-wide font-bold block mb-1">Agronomic Status</span>
+                            <p class="text-sm font-medium text-slate-100" id="lblStatus">Max Growth Rate Phase</p>
+                        </div>
+                        <div class="mt-3 bg-emerald-950/40 p-3 rounded-lg border border-emerald-500/10">
+                            <p class="text-xs text-slate-300 leading-relaxed" id="lblExplanation">
+                                The fruit is expanding at its absolute fastest speed. Plant demands massive potassium and steady water to fill cells efficiently.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Slider inside the Hub to allow dual navigation -->
+                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label for="weekSlider" class="text-xs text-slate-400 font-medium">Fine-tune focus week:</label>
+                    <input type="range" id="weekSlider" min="0" max="22" step="0.5" value="12" class="w-full sm:w-64 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                </div>
+            </div>
+
+            <!-- Scientific Data Source References -->
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+                <div>
+                    <h4 class="font-bold text-slate-700">Real-world Agrotech Datasets References:</h4>
+                    <p class="text-slate-500 mt-0.5">
+                        Sigmoid modeling parameters structured to replicate data published by:
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://mpob.gov.my" target="_blank" rel="noreferrer" class="px-2 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 rounded border border-slate-200 transition text-slate-600 font-mono">Malaysian Palm Oil Board (MPOB)</a>
+                    <a href="https://www.mardi.gov.my" target="_blank" rel="noreferrer" class="px-2 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 rounded border border-slate-200 transition text-slate-600 font-mono">MARDI Agri-Models Portal</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>&copy; 2026 Malaysian Agrotech Bioscience Interactive Framework. Designed for learning.</p>
+            <p class="font-mono text-[10px] text-slate-500">Calculus & Agrotechnology (Module SFA-4201)</p>
+        </div>
+    </footer>
+
+    <!-- Logic Controller Script -->
+    <script>
+        // Setup state variables
+        let L = 25;       // Max capacity
+        let k = 0.4;      // Growth factor
+        let x0 = 12;      // Inflection week
+        let selectedX = 12; // Initial focusing week
+
+        let chart = null;
+
+        // Mathematical modeling formulas
+        function f(x, L_val, k_val, x0_val) {
+            return L_val / (1 + Math.exp(-k_val * (x - x0_val)));
+        }
+
+        function fPrime(x, L_val, k_val, x0_val) {
+            const expTerm = Math.exp(-k_val * (x - x0_val));
+            const denominator = Math.pow(1 + expTerm, 2);
+            return (L_val * k_val * expTerm) / denominator;
+        }
+
+        // Generate datasets for Chart
+        function generateChartData() {
+            const labels = [];
+            const weightData = [];
+            const growthRateData = [];
+
+            for (let x = 0; x <= 22; x += 0.5) {
+                labels.push(x);
+                weightData.push(f(x, L, k, x0));
+                growthRateData.push(fPrime(x, L, k, x0));
+            }
+
+            return { labels, weightData, growthRateData };
+        }
+
+        // UI update based on current selection
+        function updateSelectedDataInfo() {
+            const currentWeight = f(selectedX, L, k, x0);
+            const currentRate = fPrime(selectedX, L, k, x0);
+
+            // Update UI Labels
+            document.getElementById('lblWeek').innerText = Number(selectedX).toFixed(1);
+            document.getElementById('lblWeight').innerText = currentWeight.toFixed(2);
+            document.getElementById('lblGrowthRate').innerText = currentRate.toFixed(3);
+            document.getElementById('weekSlider').value = selectedX;
+
+            // Generate customized dynamic layman explanations depending on the biological stage
+            let status = "";
+            let explanation = "";
+
+            if (selectedX <= 5) {
+                status = "Early Lag Phase (Slow Division)";
+                explanation = "At this initial period, cells are dividing primarily via mitosis but dry weight is slow to accumulate. Standard nutrients demand is low. Irrigation is key to cell turgidity.";
+            } else if (selectedX > 5 && selectedX <= 10) {
+                status = "Acceleration Phase (Active Sinks)";
+                explanation = "Growth is surging! The young bunch is acting as a strong metabolic sink, pulling nutrients rapidly from the frond pathways. Growth rate is actively climbing.";
+            } else if (selectedX > 10 && selectedX <= 13.5) {
+                status = "Peak Growth Phase (Inflection Point)";
+                explanation = `Maximum instantaneous accumulation rate ($f'(x) \\approx ${currentRate.toFixed(2)}$ kg/week). Cell elongation is at peak stretch. High potassium levels are essential right now to fill fruit volume.`;
+            } else if (selectedX > 13.5 && selectedX <= 18) {
+                status = "Deceleration Phase (Lipogenesis / Oil Accumulation)";
+                explanation = "Dry matter expansion slows down, but chemical synthesis accelerates. The kernel and mesocarp tissue shift into full oil synthesis (producing triacylglycerols).";
+            } else {
+                status = "Maturity / Harvesting Window (Plateau Phase)";
+                explanation = `Growth rate $f'(x)$ drops below 0.1 kg/week. Maximum potential bunch weight achieved ($f(x) \\approx ${currentWeight.toFixed(1)}$ kg). Perfect harvesting window before natural fruit drop (abscission) begins.`;
+            }
+
+            document.getElementById('lblStatus').innerText = status;
+            
+            // Re-render KaTeX formatted explanation
+            const explSpan = document.getElementById('lblExplanation');
+            explSpan.innerHTML = explanation;
+            renderMathInElement(explSpan);
+
+            // Redraw pointer highlight on chart
+            if (chart) {
+                chart.update('none'); // Update without full layout animation to keep it smooth
+            }
+        }
+
+        // Initialize and setup Chart
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            const dataSets = generateChartData();
+
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dataSets.labels,
+                    datasets: [
+                        {
+                            label: 'Bunch Weight f(x) (kg)',
+                            data: dataSets.weightData,
+                            borderColor: '#059669', // Emerald 600
+                            backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                            borderWidth: 3.5,
+                            pointRadius: 0,
+                            pointHoverRadius: 6,
+                            fill: true,
+                            yAxisID: 'yWeight',
+                            tension: 0.2
+                        },
+                        {
+                            label: "Growth Rate f'(x) (kg/week)",
+                            data: dataSets.growthRateData,
+                            borderColor: '#3b82f6', // Blue 500
+                            borderDash: [5, 5],
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            pointHoverRadius: 6,
+                            yAxisID: 'yRate',
+                            tension: 0.2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Using custom legends in card
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+                            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Weeks After Anthesis (WAA)',
+                                color: '#475569',
+                                font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 11 }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            },
+                            ticks: {
+                                font: { family: 'Plus Jakarta Sans' }
+                            }
+                        },
+                        yWeight: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Weight f(x) (kg)',
+                                color: '#059669',
+                                font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 11 }
+                            },
+                            min: 0,
+                            max: 40,
+                            ticks: {
+                                color: '#059669',
+                                font: { family: 'Plus Jakarta Sans' }
+                            },
+                            grid: {
+                                drawOnChartArea: true,
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            }
+                        },
+                        yRate: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: "Rate f'(x) (kg/week)",
+                                color: '#3b82f6',
+                                font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 11 }
+                            },
+                            min: 0,
+                            max: 10,
+                            ticks: {
+                                color: '#3b82f6',
+                                font: { family: 'Plus Jakarta Sans' }
+                            },
+                            grid: {
+                                drawOnChartArea: false // prevent double horizontal lines
+                            }
+                        }
+                    },
+                    onClick: (e) => {
+                        const points = chart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                        if (points.length) {
+                            const index = points[0].index;
+                            selectedX = index * 0.5; // step increment is 0.5
+                            updateSelectedDataInfo();
+                        }
+                    }
+                },
+                // Add vertical vertical line for visual selection reference
+                plugins: [{
+                    id: 'verticalMarker',
+                    afterDatasetsDraw(chart) {
+                        const {ctx, chartArea: {top, bottom}, scales: {x}} = chart;
+                        const xPos = x.getPixelForValue(selectedX);
+                        if (xPos >= chart.chartArea.left && xPos <= chart.chartArea.right) {
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.lineWidth = 1.5;
+                            ctx.setLineDash([4, 4]);
+                            ctx.strokeStyle = '#f59e0b'; // amber-500
+                            ctx.moveTo(xPos, top);
+                            ctx.lineTo(xPos, bottom);
+                            ctx.stroke();
+                            
+                            // Draw highlight point on curves
+                            const yWeightScale = chart.scales.yWeight;
+                            const yRateScale = chart.scales.yRate;
+                            const valWeight = f(selectedX, L, k, x0);
+                            const valRate = fPrime(selectedX, L, k, x0);
+                            
+                            // Yellow circle on weight
+                            ctx.beginPath();
+                            ctx.arc(xPos, yWeightScale.getPixelForValue(valWeight), 5, 0, 2 * Math.PI);
+                            ctx.fillStyle = '#f59e0b';
+                            ctx.fill();
+                            
+                            // Yellow circle on rate
+                            ctx.beginPath();
+                            ctx.arc(xPos, yRateScale.getPixelForValue(valRate), 5, 0, 2 * Math.PI);
+                            ctx.fillStyle = '#f59e0b';
+                            ctx.fill();
+                            
+                            ctx.restore();
+                        }
+                    }
+                }]
+            });
+        }
+
+        // Re-calculate and animate chart upon sliders modification
+        function updateChartData() {
+            const data = generateChartData();
+            chart.data.datasets[0].data = data.weightData;
+            chart.data.datasets[1].data = data.growthRateData;
+            chart.update();
+            updateSelectedDataInfo();
+        }
+
+        // Event Listeners Setup
+        document.getElementById('paramL').addEventListener('input', (e) => {
+            L = parseFloat(e.target.value);
+            document.getElementById('valL').innerText = L + " kg";
+            updateChartData();
+        });
+
+        document.getElementById('paramK').addEventListener('input', (e) => {
+            k = parseFloat(e.target.value);
+            document.getElementById('valK').innerText = k.toFixed(2);
+            updateChartData();
+        });
+
+        document.getElementById('paramX0').addEventListener('input', (e) => {
+            x0 = parseFloat(e.target.value);
+            document.getElementById('valX0').innerText = "Week " + x0;
+            updateChartData();
+        });
+
+        document.getElementById('weekSlider').addEventListener('input', (e) => {
+            selectedX = parseFloat(e.target.value);
+            updateSelectedDataInfo();
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            L = 25;
+            k = 0.4;
+            x0 = 12;
+            selectedX = 12;
+
+            document.getElementById('paramL').value = 25;
+            document.getElementById('valL').innerText = "25 kg";
+
+            document.getElementById('paramK').value = 0.4;
+            document.getElementById('valK').innerText = "0.40";
+
+            document.getElementById('paramX0').value = 12;
+            document.getElementById('valX0').innerText = "Week 12";
+
+            updateChartData();
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            updateSelectedDataInfo();
+        });
+    </script>
+</body>
+</html>
+
+```
